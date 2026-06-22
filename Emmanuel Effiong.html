@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+   <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Project - Emmanuel Effiong</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+
+      h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2c3e50;
+        }
+
+        section {
+            background: #ffffff;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: #34495e;
+            margin-top: 0;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .profile-info p, .course-info p {
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* Send Email Button Styling */
+        #send-btn {
+            display: inline-block;
+            background-color: #007bff; /* Fallback color */
+            color: #ffffff;
+            padding: 12px 24px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: transform 0.2s, opacity 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        #send-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+   <h1>Welcome to My Course Project Page</h1>
+
+    <!-- Task 2: Section 1 - Personal Introduction -->
+    <section class="profile-info">
+        <h2>About Me</h2>
+        <p><span class="label">Full Name:</span> Emmanuel Effiong</p>
+        <p><span class="label">Department:</span> Computer Science</p>
+        <p><span class="label">Matriculation Number:</span> UJ/2024/NS/1158</p>
+        <p><span class="label">Level:</span> 200 Level</p>
+        <p><span class="label">Biography:</span> I am an aspiring tech enthusiast with a keen interest in web technologies and software engineering. I enjoy learning complex computing concepts and building interactive layouts. I am a photographer, graphic designer, and visual storyteller passionate about creating impactful images and strong brand identities. I manage a photo studio, lead creative projects, and help businesses and individuals bring their ideas to life through photography and design.</p>
+    </section>
+
+    <!-- Task 2: Section 2 - Course Details -->
+    <section class="course-info">
+        <h2>About This Page</h2>
+        <p>This static webpage serves as a project submission demonstrating basic web development proficiency, semantic HTML5 structure, separation of concerns with internal CSS, and simple DOM manipulation using JavaScript.</p>
+        <p><span class="label">Related Course:</span> INS205</p>
+    </section>
+
+    <!-- Task 2: Section 3 - Contact Section -->
+    <section class="contact-info">
+        <h2>Contact Me</h2>
+        <p>If you have any questions regarding this project or would like to collaborate, feel free to reach out via my official university email.</p>
+        <p style="margin-top: 20px;">
+            <a id="send-btn" href="mailto:2024NS1158@unijos.edu.ng">Send Email</a>
+        </p>
+    </section>
+
+    <!-- Task 3: JavaScript Snippet -->
+    <script>
+        /* -------------------------------------------------------
+           Matric-number → button colour
+           Replace the matric value below with your own number.
+           ------------------------------------------------------- */
+        const matric = "UJ/2024/NS/1158"; // <-- CHANGE THIS TO YOUR MAT. NO.
+
+	/* CHANGE NOTHING BEYOND THIS POINT - CHANGE NOTHING BEYOND THIS POINT */ 
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+            }
+            return hash;
+        }
+
+        // Normalise input
+        const normalised = matric.trim().toUpperCase();
+
+        // Map the hash to a hue value between 0 and 359 degrees
+        const hue = hashString(normalised) % 360;
+
+        // Build an HSL colour: fixed saturation & lightness, varying hue
+        const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+        // Apply the colour to the Send Email button
+        document.getElementById("send-btn").style.background = buttonColour;
+    </script>
+</body>
+</html>
